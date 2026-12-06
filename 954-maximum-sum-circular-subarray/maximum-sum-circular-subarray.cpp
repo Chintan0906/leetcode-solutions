@@ -1,21 +1,20 @@
 class Solution {
 public:
     int maxSubarraySumCircular(vector<int>& nums) {
-        int tS=0;
-        int currMax=0;
-        int maxSum=nums[0];
-        int currMin=0;
-        int minSum=nums[0];
-        for(int num:nums){
-            tS+=num;
+        int totalSum=0;
+        int currMax=0,maxSum=nums[0];
+        int currMin=0,minSum=nums[0];
 
-            currMax=max(currMax+num,num);
+        for(int i:nums){
+            currMax=max(i,currMax+i);
             maxSum=max(maxSum,currMax);
 
-            currMin=min(currMin+num,num);
+            currMin=min(i,currMin+i);
             minSum=min(minSum,currMin);
+
+            totalSum+=i;
         }
         if(maxSum<0) return maxSum;
-        return max(maxSum,tS-minSum);
+        return max(maxSum,totalSum-minSum);
     }
 };
